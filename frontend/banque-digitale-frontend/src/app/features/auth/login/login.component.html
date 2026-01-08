@@ -1,0 +1,34 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <i class="bi bi-bank2 login-icon"></i>
+      <h2>Banque Digitale</h2>
+      <p class="text-muted">Connectez-vous à votre compte</p>
+    </div>
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="mb-3">
+        <label for="username" class="form-label">
+          <i class="bi bi-person"></i> Nom d'utilisateur
+        </label>
+        <input type="text" class="form-control" id="username" name="username"
+               [(ngModel)]="credentials.username" required placeholder="Entrer votre login" [disabled]="isLoading" />
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label">
+          <i class="bi bi-lock"></i> Mot de passe
+        </label>
+        <input type="password" class="form-control" id="password" name="password"
+               [(ngModel)]="credentials.password" required placeholder="Entrer votre mot de passe" [disabled]="isLoading" />
+      </div>
+      <div class="alert alert-danger" *ngIf="errorMessage">
+        <i class="bi bi-exclamation-triangle"></i> {{ errorMessage }}
+      </div>
+      <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading || !loginForm.valid">
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+        <span *ngIf="!isLoading"><i class="bi bi-box-arrow-in-right"></i> Se connecter</span>
+        <span *ngIf="isLoading">Connexion...</span>
+      </button>
+    </form>
+
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<app-navbar></app-navbar>
+<app-sidebar></app-sidebar>
+
+<div class="content-wrapper">
+  <div class="page-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h1><i class="bi bi-people"></i> Gestion des Clients</h1>
+
+      </div>
+      <a *ngIf="canCreate" routerLink="/clients/new" class="btn btn-primary">
+        <i class="bi bi-person-plus"></i> Nouveau Client
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <div class="input-group">
+              <input type="text" class="form-control" placeholder="Rechercher un client..."
+                     [(ngModel)]="searchKeyword" (keyup.enter)="search()" />
+              <button class="btn btn-outline-primary" (click)="search()">
+                <i class="bi bi-search"></i> Rechercher
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="isLoading" class="text-center py-5">
+          <div class="spinner-border text-primary"></div>
+        </div>
+
+        <div *ngIf="!isLoading && filteredClients.length === 0" class="alert alert-info">
+          <i class="bi bi-info-circle"></i> Aucun client trouvé
+        </div>
+
+        <table *ngIf="!isLoading && filteredClients.length > 0" class="table table-hover">
+          <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th class="text-end">Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let client of filteredClients">
+            <td>{{ client.id }}</td>
+            <td>{{ client.nom }}</td>
+            <td>{{ client.email }}</td>
+            <td class="text-end">
+              <a *ngIf="canEdit" [routerLink]="['/clients/edit', client.id]"
+                 class="btn btn-sm btn-warning me-2">
+                <i class="bi bi-pencil"></i> Modifier
+              </a>
+              <button *ngIf="canDelete" (click)="deleteClient(client.id!)"
+                      class="btn btn-sm btn-danger">
+                <i class="bi bi-trash"></i> Supprimer
+              </button>
+              <span *ngIf="isReadOnly" class="badge bg-info">
+                  <i class="bi bi-eye"></i> Consultation seule
+                </span>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

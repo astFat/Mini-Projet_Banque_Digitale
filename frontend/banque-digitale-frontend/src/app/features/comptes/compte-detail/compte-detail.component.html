@@ -1,0 +1,125 @@
+<app-navbar></app-navbar>
+<app-sidebar></app-sidebar>
+
+<div class="content-wrapper">
+  <div class="page-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1><i class="bi bi-info-circle"></i> Détails du Compte</h1>
+
+    </div>
+
+    <div *ngIf="isLoading" class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+    </div>
+
+    <div *ngIf="!isLoading && compte" class="row g-4">
+      <!-- Informations du compte -->
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="bi bi-wallet2"></i> Informations</h5>
+          </div>
+          <div class="card-body">
+            <div class="info-item">
+              <strong>N° Compte:</strong>
+              <span>{{ compte.id }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Type:</strong>
+              <span class="badge bg-info">{{ compte.type }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Statut:</strong>
+              <span [ngClass]="getStatutClass(compte.statut)">{{ compte.statut }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Solde:</strong>
+              <span class="solde-amount">{{ compte.solde | number:'1.2-2' }} {{ compte.devise }}</span>
+            </div>
+            <div class="info-item" *ngIf="compte.decouvert">
+              <strong>Découvert:</strong>
+              <span>{{ compte.decouvert | number:'1.2-2' }} {{ compte.devise }}</span>
+            </div>
+            <div class="info-item" *ngIf="compte.tauxInteret">
+              <strong>Taux:</strong>
+              <span>{{ compte.tauxInteret }}%</span>
+            </div>
+            <div class="info-item">
+              <strong>Date Création:</strong>
+              <span>{{ compte.dateCreation | date:'dd/MM/yyyy' }}</span>
+            </div>
+
+            <hr>
+
+            <div class="info-item">
+              <strong>Client:</strong>
+              <span>{{ compte.clientNom }}</span>
+            </div>
+            <div class="info-item">
+              <strong>Email:</strong>
+              <span>{{ compte.clientEmail }}</span>
+            </div>
+
+            <div class="mt-3 d-grid gap-2" *ngIf="canChangeStatus">
+              <button *ngIf="compte.statut !== 'ACTIVATED'"
+                      class="btn btn-success btn-sm"
+                      (click)="changeStatut('ACTIVATED')">
+                <i class="bi bi-check-circle"></i> Activer
+              </button>
+              <button *ngIf="compte.statut === 'ACTIVATED'"
+                      class="btn btn-warning btn-sm"
+                      (click)="changeStatut('SUSPENDED')">
+                <i class="bi bi-pause-circle"></i> Suspendre
+              </button>
+            </div>
+
+            <div *ngIf="!canChangeStatus" class="alert alert-info mt-3">
+              <i class="bi bi-info-circle"></i> Vous ne pouvez pas modifier le statut du compte
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Historique des opérations -->
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-header bg-secondary text-white">
+            <h5 class="mb-0"><i class="bi bi-clock-history"></i> Historique des Opérations</h5>
+          </div>
+          <div class="card-body">
+            <div *ngIf="operations.length === 0" class="alert alert-info">
+              <i class="bi bi-info-circle"></i> Aucune opération enregistrée
+            </div>
+
+            <div *ngIf="operations.length > 0" class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th class="text-end">Montant</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let op of operations">
+                  <td>{{ op.dateOp | date:'dd/MM/yyyy HH:mm' }}</td>
+                  <td>
+                    <i class="bi" [ngClass]="getOperationIcon(op.type)"></i>
+                    <span [ngClass]="getOperationClass(op.type)">{{ op.type }}</span>
+                  </td>
+                  <td>{{ op.description || '-' }}</td>
+                  <td class="text-end" [ngClass]="getOperationClass(op.type)">
+                    {{ op.type === 'CREDIT' ? '+' : '-' }}{{ op.montant | number:'1.2-2' }} MAD
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

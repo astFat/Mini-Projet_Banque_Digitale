@@ -1,0 +1,191 @@
+<app-navbar></app-navbar>
+<app-sidebar></app-sidebar>
+
+<div class="content-wrapper">
+  <div class="page-content">
+    <div class="mb-4">
+      <h1><i class="bi bi-arrow-left-right"></i> Effectuer une Opération</h1>
+      <p class="text-muted">Versement, Retrait ou Virement entre comptes</p>
+    </div>
+
+    <div *ngIf="!canPerformOperations" class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="alert alert-danger">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-exclamation-triangle-fill" style="font-size: 3rem; margin-right: 20px;"></i>
+            <div>
+              <h4 class="alert-heading">Accès Refusé</h4>
+              <p class="mb-2">
+                <strong>Vous n'avez pas les permissions nécessaires pour effectuer des opérations bancaires.</strong>
+              </p>
+              <hr>
+              <p class="mb-0">
+                <i class="bi bi-info-circle"></i>
+                Seuls les administrateurs ({{ userRole === 'ROLE_ADMIN' ? 'vous êtes ADMIN' : 'rôle: ' + userRole }})
+                peuvent effectuer des versements, retraits et virements.
+              </p>
+              <p class="mb-0 mt-2">
+                <i class="bi bi-eye"></i>
+                En tant qu'utilisateur en consultation seule, vous pouvez :
+              </p>
+              <ul class="mt-2">
+                <li>Consulter les clients</li>
+                <li>Consulter les comptes et leur solde</li>
+                <li>Voir l'historique des opérations</li>
+              </ul>
+              <div class="mt-3">
+                <a routerLink="/dashboard" class="btn btn-primary">
+                  <i class="bi bi-house"></i> Retour au Dashboard
+                </a>
+                <a routerLink="/comptes" class="btn btn-outline-secondary ms-2">
+                  <i class="bi bi-eye"></i> Consulter les Comptes
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="canPerformOperations" class="row justify-content-center">
+      <div class="col-md-10">
+        <div class="card mb-4">
+          <div class="card-body">
+            <div class="btn-group w-100" role="group">
+              <input type="radio" class="btn-check" name="operationType" id="versement"
+                     [(ngModel)]="operationType" value="VERSEMENT" autocomplete="off">
+              <label class="btn btn-outline-success" for="versement">
+                <i class="bi bi-cash-coin"></i> Versement
+              </label>
+
+              <input type="radio" class="btn-check" name="operationType" id="retrait"
+                     [(ngModel)]="operationType" value="RETRAIT" autocomplete="off">
+              <label class="btn btn-outline-warning" for="retrait">
+                <i class="bi bi-wallet2"></i> Retrait
+              </label>
+
+              <input type="radio" class="btn-check" name="operationType" id="virement"
+                     [(ngModel)]="operationType" value="VIREMENT" autocomplete="off">
+              <label class="btn btn-outline-primary" for="virement">
+                <i class="bi bi-arrow-left-right"></i> Virement
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="alert alert-success alert-dismissible fade show" *ngIf="successMessage">
+          <i class="bi bi-check-circle"></i> {{ successMessage }}
+          <button type="button" class="btn-close" (click)="successMessage = ''"></button>
+        </div>
+
+        <div class="alert alert-danger alert-dismissible fade show" *ngIf="errorMessage">
+          <i class="bi bi-exclamation-triangle"></i> {{ errorMessage }}
+          <button type="button" class="btn-close" (click)="errorMessage = ''"></button>
+        </div>
+
+        <div *ngIf="operationType !== 'VIREMENT'" class="card">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <i class="bi" [ngClass]="operationType === 'VERSEMENT' ? 'bi-cash-coin' : 'bi-wallet2'"></i>
+              {{ operationType }}
+            </h5>
+          </div>
+          <div class="card-body">
+            <form (ngSubmit)="onSubmit()" #opForm="ngForm">
+              <div class="mb-3">
+                <label class="form-label">Compte </label>
+                <select class="form-select" [(ngModel)]="operationSimple.compteId" name="compte" required>
+                  <option [value]="0">Sélectionner un compte</option>
+                  <option *ngFor="let compte of comptes" [value]="compte.id">
+                    {{ getCompteDisplay(compte) }}
+                  </option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Montant (MAD) </label>
+                <input type="number" class="form-control" [(ngModel)]="operationSimple.montant"
+                       name="montant" required min="0.01" step="0.01"
+                       placeholder="Ex: 1000.00" />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" [(ngModel)]="operationSimple.description"
+                          name="description" rows="2"
+                          placeholder="Description optionnelle de l'opération"></textarea>
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-lg"
+                        [ngClass]="operationType === 'VERSEMENT' ? 'btn-success' : 'btn-warning'"
+                        [disabled]="isLoading || !opForm.valid">
+                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                  <i class="bi bi-check-circle" *ngIf="!isLoading"></i>
+                  Effectuer le {{ operationType }}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div *ngIf="operationType === 'VIREMENT'" class="card">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="bi bi-arrow-left-right"></i> VIREMENT</h5>
+          </div>
+          <div class="card-body">
+            <form (ngSubmit)="onSubmit()" #virForm="ngForm">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Compte Source </label>
+                  <select class="form-select" [(ngModel)]="virement.compteSource"
+                          name="compteSource" required>
+                    <option [value]="0">Sélectionner le compte source</option>
+                    <option *ngFor="let compte of comptes" [value]="compte.id">
+                      {{ getCompteDisplay(compte) }}
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Compte Destination </label>
+                  <select class="form-select" [(ngModel)]="virement.compteDestination"
+                          name="compteDestination" required>
+                    <option [value]="0">Sélectionner le compte destination</option>
+                    <option *ngFor="let compte of comptes" [value]="compte.id"
+                            [disabled]="compte.id === virement.compteSource">
+                      {{ getCompteDisplay(compte) }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Montant (MAD) </label>
+                <input type="number" class="form-control" [(ngModel)]="virement.montant"
+                       name="montant" required min="0.01" step="0.01"
+                       placeholder="Ex: 1000.00" />
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" [(ngModel)]="virement.description"
+                          name="description" rows="2"
+                          placeholder="Description optionnelle du virement"></textarea>
+              </div>
+
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg"
+                        [disabled]="isLoading || !virForm.valid">
+                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                  <i class="bi bi-arrow-right-circle" *ngIf="!isLoading"></i>
+                  Effectuer le Virement
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

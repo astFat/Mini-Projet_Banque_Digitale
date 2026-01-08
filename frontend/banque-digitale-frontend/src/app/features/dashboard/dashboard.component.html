@@ -1,0 +1,144 @@
+<app-navbar></app-navbar>
+<app-sidebar></app-sidebar>
+
+<div class="content-wrapper">
+  <div class="page-content">
+    <div class="page-header">
+      <h1><i class="bi bi-speedometer2"></i> Dashboard</h1>
+      <p class="text-muted">Vue d'ensemble de votre banque</p>
+    </div>
+
+    <div *ngIf="isLoading" class="spinner-container">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Chargement...</span>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoading && stats" class="fade-in">
+      <div class="row g-4 mb-4">
+        <div class="col-md-3">
+          <div class="stats-card stats-primary">
+            <div class="stats-icon">
+              <i class="bi bi-people"></i>
+            </div>
+            <div class="stats-content">
+              <h3>{{ stats.totalClients }}</h3>
+              <p>Clients</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="stats-card stats-info">
+            <div class="stats-icon">
+              <i class="bi bi-wallet2"></i>
+            </div>
+            <div class="stats-content">
+              <h3>{{ stats.totalComptes }}</h3>
+              <p>Comptes</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="stats-card stats-primary">
+            <div class="stats-icon">
+              <i class="bi bi-cash-stack"></i>
+            </div>
+            <div class="stats-content">
+              <h3>{{ stats.soldeTotal | number:'1.2-2' }} MAD</h3>
+              <p>Solde Total</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="stats-card stats-info">
+            <div class="stats-icon">
+              <i class="bi bi-arrow-left-right"></i>
+            </div>
+            <div class="stats-content">
+              <h3>{{ stats.totalOperations }}</h3>
+              <p>Opérations</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="card chart-card">
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas baseChart
+                        [data]="barChartData"
+                        [options]="barChartOptions"
+                        [type]="barChartType">
+                </canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card chart-card">
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas baseChart
+                        [data]="doughnutChartData"
+                        [options]="doughnutChartOptions"
+                        [type]="doughnutChartType">
+                </canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-12">
+          <div class="card chart-card">
+            <div class="card-body">
+              <div class="chart-container-large">
+                <canvas baseChart
+                        [data]="lineChartData"
+                        [options]="lineChartOptions"
+                        [type]="lineChartType">
+                </canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header bg-light">
+              <h5 class="mb-0"><i class="bi bi-lightning"></i> Actions Rapides</h5>
+            </div>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <a routerLink="/clients/new" class="btn btn-outline-primary w-100 btn-lg">
+                    <i class="bi bi-person-plus"></i> Nouveau Client
+                  </a>
+                </div>
+                <div class="col-md-4">
+                  <a routerLink="/comptes/new" class="btn btn-outline-success w-100 btn-lg">
+                    <i class="bi bi-wallet-fill"></i> Nouveau Compte
+                  </a>
+                </div>
+                <div class="col-md-4">
+                  <a routerLink="/operations" class="btn btn-outline-info w-100 btn-lg">
+                    <i class="bi bi-arrow-left-right"></i> Effectuer une Opération
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

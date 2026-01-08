@@ -1,0 +1,138 @@
+/* Cartes de Comptes */
+.compte-card {
+  transition: box-shadow 0.2s;
+  height: 100%;
+  border: 1px solid #e8ebed;
+  border-radius: 8px;
+}
+
+.compte-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.compte-card .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e8ebed;
+  padding: 16px;
+}
+
+.compte-card .card-header h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.compte-info {
+  padding: 4px 0;
+}
+
+.compte-info p {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.compte-info strong {
+  color: #2c3e50;
+}
+
+.solde {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #28a745;
+}
+
+/* Détails du Compte */
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item strong {
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.info-item span {
+  color: #495057;
+}
+
+.solde-amount {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #28a745;
+}
+
+/* Statuts */
+.badge.bg-success {
+  background-color: #28a745 !important;
+}
+
+.badge.bg-warning {
+  background-color: #f59f00 !important;
+  color: #fff !important;
+}
+
+.badge.bg-danger {
+  background-color: #dc3545 !important;
+}
+
+.badge.bg-info {
+  background-color: #0066cc !important;
+}
+
+/* Opérations */
+.btn-group {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.btn-check:checked + .btn {
+  background-color: #2c3e50;
+  border-color: #2c3e50;
+}
+
+.btn-outline-success:not(:checked) {
+  color: #28a745;
+  border-color: #28a745;
+}
+
+.btn-outline-warning:not(:checked) {
+  color: #f59f00;
+  border-color: #f59f00;
+}
+
+.btn-outline-primary:not(:checked) {
+  color: #2c3e50;
+  border-color: #2c3e50;
+}
+
+/* Input Group */
+.input-group .form-control {
+  border-right: none;
+}
+
+.input-group .btn {
+  border-left: none;
+  border-color: #dee2e6;
+}
+
+.input-group .form-control:focus + .btn {
+  border-color: #2c3e50;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .solde {
+    font-size: 1.1rem;
+  }
+  .solde-amount {
+    font-size: 1.2rem;
+  }
+}

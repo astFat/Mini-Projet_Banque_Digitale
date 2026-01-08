@@ -1,0 +1,76 @@
+<app-navbar></app-navbar>
+<app-sidebar></app-sidebar>
+
+<div class="content-wrapper">
+  <div class="page-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1>
+        <i class="bi" [ngClass]="isEditMode ? 'bi-pencil-square' : 'bi-person-plus'"></i>
+        {{ isEditMode ? 'Modifier Client' : 'Nouveau Client' }}
+      </h1>
+
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-body">
+            <form (ngSubmit)="onSubmit()" #clientForm="ngForm">
+              <div class="mb-3">
+                <label for="nom" class="form-label">
+                  Nom Complet
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nom"
+                  name="nom"
+                  [(ngModel)]="client.nom"
+                  required
+                  placeholder="Entrer votre Nom"
+                  [disabled]="isLoading"
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label">
+                   Email
+                </label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  name="email"
+                  [(ngModel)]="client.email"
+                  required
+                  email
+                  placeholder="Entrer votre Email"
+                  [disabled]="isLoading"
+                />
+              </div>
+
+              <div class="alert alert-danger" *ngIf="errorMessage">
+                <i class="bi bi-exclamation-triangle"></i> {{ errorMessage }}
+              </div>
+
+              <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a routerLink="/clients" class="btn btn-secondary">
+                   Annuler
+                </a>
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  [disabled]="isLoading || !clientForm.valid"
+                >
+                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+                  <i  *ngIf="!isLoading"></i>
+                  {{ isEditMode ? 'Modifier' : 'Créer' }}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

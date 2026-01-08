@@ -1,0 +1,47 @@
+/* Info list */
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+/* Amount */
+.solde-amount {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #198754;
+}
+
+/* Table */
+.table {
+  font-size: 0.9rem;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Card */
+.card {
+  animation: fade-in 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Divider */
+hr {
+  margin: 12px 0;
+  border-color: #dee2e6;
+}
